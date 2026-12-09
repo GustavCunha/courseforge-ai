@@ -1,56 +1,46 @@
-# Welcome to your Expo app 👋
+# CourseForge AI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+O CourseForge AI é um aplicativo educacional para criar cursos personalizados com inteligência artificial e acompanhar o aprendizado por meio de uma experiência gamificada.
 
-## Get started
+## Tecnologias
 
-1. Install dependencies
+- Expo e React Native
+- React 19 e TypeScript
+- Expo Router
+- React Native Web
+- Neon PostgreSQL
+- Drizzle ORM e Drizzle Kit
+- ESLint
 
-   ```bash
-   npm install
-   ```
+## Estado atual
 
-2. Start the app
+Já está disponível uma tela inicial com identidade visual, apresentação da proposta e uma interação que concede os primeiros 50 XP.
 
-   ```bash
-   npx expo start
-   ```
+A geração de cursos por IA e a persistência completa dos dados ainda estão em desenvolvimento.
 
-In the output, you'll find options to open the app in a
+## Como executar
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Instale as dependências:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Inicie o projeto:
 
-### Other setup steps
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Para utilizar o banco PostgreSQL do Neon, crie um arquivo `.env` na raiz do projeto com:
 
-## Learn more
+```env
+DATABASE_URL=sua_string_de_conexao
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Em seguida, execute:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run db:generate
+npm run db:migrate
+```
